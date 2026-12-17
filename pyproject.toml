@@ -94,6 +94,7 @@ unsloth-benchmark = "unsloth_benchmark:main"
 vllm-benchmark = "vllm_benchmark:main"
 sglang-benchmark = "sglang_benchmark:main"
 lucebox-benchmark = "lucebox_benchmark:main"
+rapidmlx-benchmark = "rapidmlx_benchmark:main"
 apple-foundation-benchmark = "apple_foundation_benchmark:main"
 omlx-benchmark = "omlx_benchmark:main"
 mtplx-benchmark = "mtplx_benchmark:main"
@@ -138,6 +139,7 @@ py-modules = [
   "vllm_benchmark",
   "sglang_benchmark",
   "lucebox_benchmark",
+  "rapidmlx_benchmark",
   "webui",
   "webui_common",
   "webui_engines",

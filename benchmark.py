@@ -32,6 +32,7 @@ AUTO_MODEL_ENGINES = {
     "mlx-serve",
     "sglang",
     "lucebox",
+    "rapid-mlx",
 }
 
 
@@ -97,6 +98,11 @@ def get_available_engines():
             "script": "lucebox_benchmark.py",
             "description": "Lucebox server (OpenAI-compatible + usage.timings prefill/decode stats)",
             "example": "qwen3.8-27b --base-url http://localhost:8081/v1",
+        },
+        "rapid-mlx": {
+            "script": "rapidmlx_benchmark.py",
+            "description": "Rapid-MLX server (Apple Silicon, OpenAI-compatible)",
+            "example": "qwen3.5-4b-4bit --base-url http://localhost:8000/v1",
         },
         "afms": {
             "script": "apple_foundation_benchmark.py",
@@ -455,7 +461,7 @@ Examples:
     if args.engine == "llamacpp":
         pass_through_args.extend(["--host", args.host])
         pass_through_args.extend(["--port", str(args.port)])
-    if args.engine in ("openai", "afms", "vllm", "unsloth", "sglang", "lucebox"):
+    if args.engine in ("openai", "afms", "vllm", "unsloth", "sglang", "lucebox", "rapid-mlx"):
         if args.base_url:
             pass_through_args.extend(["--base-url", args.base_url])
         if args.api_key:
