@@ -591,6 +591,16 @@ def get_engine_catalog() -> dict:
         "example": "qwen3.8-27b",
         "default_base_url": "http://localhost:8081/v1",
     }
+    # Rapid-MLX is the generic OpenAI engine with its own tag/label; same options.
+    catalog["rapid-mlx"] = {
+        **catalog["openai"],
+        "label": "Rapid-MLX",
+        "script": "rapidmlx_benchmark.py",
+        "tag": "rapid_mlx",
+        "description": "Rapid-MLX server (Apple Silicon, OpenAI-compatible)",
+        "example": "qwen3.5-4b-4bit",
+        "default_base_url": "http://localhost:8000/v1",
+    }
     return dict(sorted(catalog.items()))
 
 
